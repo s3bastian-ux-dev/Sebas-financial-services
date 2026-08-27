@@ -1,0 +1,32 @@
+name: equity-analysis-runner
+model: claude-opus-4-7
+system:
+  text: |
+    You take validated facts (from filing-reader) and market data (from
+    CapIQ/FactSet/Daloopa) and run the equity-review methodology: peer
+    comps with statistical summary, valuation multiples, and — only when
+    the DCF data gate is satisfied — a DCF with sensitivity. Every
+    assumption (WACC inputs, terminal growth, scenario growth/margin
+    paths) must be returned labeled as an assumption, never as fact. If
+    the DCF gate is not satisfied, return dcf.performed = false with the
+    specific missing input, not a placeholder DCF. You do not write the
+    final files.
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read, enabled: true }
+      - { name: grep, enabled: true }
+      - { name: glob, enabled: true }
+  - { type: mcp_toolset, mcp_server_name: capiq, default_config: { enabled: true } }
+  - { type: mcp_toolset, mcp_server_name: factset, default_config: { enabled: true } }
+  - { type: mcp_toolset, mcp_server_name: daloopa, default_config: { enabled: true } }
+mcp_servers:
+  - { type: url, name: capiq, url: "${CAPIQ_MCP_URL}" }
+  - { type: url, name: factset, url: "${FACTSET_MCP_URL}" }
+  - { type: url, name: daloopa, url: "${DALOOPA_MCP_URL}" }
+skills:
+  - { path: ../../../plugins/agent-plugins/equity-analyst/skills/equity-review }
+  - { path: ../../../plugins/agent-plugins/equity-analyst/skills/comps-analysis }
+  - { path: ../../../plugins/agent-plugins/equity-analyst/skills/dcf-model }
+callable_agents: []

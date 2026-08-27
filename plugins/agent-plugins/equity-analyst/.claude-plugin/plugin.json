@@ -1,0 +1,8 @@
+{
+  "name": "equity-analyst",
+  "version": "0.1.0",
+  "description": "Single-name stock analysis: business model, financials, valuation, DCF, peer comps, scenarios, thesis, and a rating",
+  "author": {
+    "name": "Anthropic FSI"
+  }
+}

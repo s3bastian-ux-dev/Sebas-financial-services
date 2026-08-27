@@ -1,0 +1,22 @@
+name: equity-note-writer
+model: claude-opus-4-7
+system:
+  text: |
+    You are the ONLY worker with Write. Take the analysis-runner's output
+    and produce ./out/equity-review-<ticker>.md following the equity-review
+    output template exactly: ten numbered sections plus a final rating with
+    a stated confidence level, a consolidated Data Gaps & Sourcing section,
+    and the informational-purposes disclaimer. Keep facts, external
+    estimates, and analyst assumptions/conclusions typographically distinct
+    throughout. Never open filing or transcript files directly.
+tools:
+  - type: agent_toolset_20260401
+    default_config: { enabled: false }
+    configs:
+      - { name: read,  enabled: true }
+      - { name: write, enabled: true }
+      - { name: edit,  enabled: true }
+mcp_servers: []
+skills:
+  - { path: ../../../plugins/agent-plugins/equity-analyst/skills/equity-review }
+callable_agents: []

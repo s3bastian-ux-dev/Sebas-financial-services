@@ -1,0 +1,5 @@
+[
+  { "event": "Review: NVDA", "description": "Single ticker, first-time review" },
+  { "event": "Review: coverage-list semis", "description": "Fan-out across a coverage list (orchestration layer iterates)" },
+  { "event": "Review: NVDA, skip DCF, comps only", "description": "Follow-up when the analyst wants relative valuation only" }
+]
