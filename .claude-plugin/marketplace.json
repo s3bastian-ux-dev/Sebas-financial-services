@@ -65,6 +65,12 @@
       "description": "Earnings call and filings to model update to note draft"
     },
     {
+      "name": "equity-analyst",
+      "displayName": "Equity Analyst",
+      "source": "./plugins/agent-plugins/equity-analyst",
+      "description": "Single-name stock analysis: business model, financials, valuation, DCF, peer comps, scenarios, thesis, and a rating"
+    },
+    {
       "name": "meeting-prep-agent",
       "displayName": "Meeting Prep Agent",
       "source": "./plugins/agent-plugins/meeting-prep-agent",
